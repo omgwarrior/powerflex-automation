@@ -1,0 +1,7 @@
+# GitHub setup for powerflex-automation
+
+git init
+git remote add origin https://github.com/<your-username>/powerflex-automation.git
+git add .
+git commit -m "Initial commit with PowerFlex automation repo"
+git push -u origin main

@@ -1,0 +1,19 @@
+---
+# Ansible role tasks for PowerFlex common actions (create volume, snapshot)
+- name: Create PowerFlex volume via REST API
+  uri:
+    url: "https://{{ pfm_host }}/api/instances/Volume::"
+    method: POST
+    user: "{{ pfm_user }}"
+    password: "{{ pfm_pass }}"
+    body_format: json
+    body:
+      storagePoolId: "{{ storage_pool_id }}"
+      sizeInKb: "{{ volume_size_kb }}"
+      name: "{{ volume_name }}"
+  register: create_vol_result
+  no_log: yes
+
+- name: Debug create volume result
+  debug:
+    var: create_vol_result.json

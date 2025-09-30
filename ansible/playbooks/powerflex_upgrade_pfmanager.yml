@@ -1,0 +1,23 @@
+- name: PowerFlex Manager upgrade orchestration (playbook)
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  vars:
+    pfm_host: "10.0.0.10"
+    pfm_user: "admin"
+    pfm_pass: "CHANGEME"
+    pfm_iso_path: "/tmp/pfm_upgrade.iso"
+  tasks:
+    - name: Validate PFM reachable (placeholder)
+      uri:
+        url: "https://{{ pfm_host }}/api/types/System/instances"
+        method: GET
+        user: "{{ pfm_user }}"
+        password: "{{ pfm_pass }}"
+        status_code: 200,401,403
+      register: pfm_ping
+      failed_when: pfm_ping.status not in [200,401,403]
+
+    - name: Notify operator to upload ISO and coordinate with Dell Support
+      debug:
+        msg: "Upload ISO to {{ pfm_iso_path }} on the PFM node, then follow Dell upgrade steps. This playbook is a coordinator."
