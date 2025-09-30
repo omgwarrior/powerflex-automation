@@ -1,0 +1,12 @@
+galaxy_info:
+  role_name: powerflex
+  author: CloudSwag
+  description: Role for Dell EMC PowerFlex automation
+  company: Dell EMC Customer Engagement
+  license: MIT
+  min_ansible_version: 2.9
+  platforms:
+    - name: EL
+      versions:
+        - 8
+dependencies: []
